@@ -1,6 +1,6 @@
 {
-  "buildCommand": "echo 'No build needed - static files ready'",
-  "outputDirectory": "./",
+  "buildCommand": "set -e; mkdir -p out/assets out/.well-known; cp index.html styles.css script.js robots.txt sitemap.xml out; cp .well-known/mta-sts.txt out/.well-known; find assets -maxdepth 1 -type f -iregex 'assets/[^.].*\\.\\(png\\|jpe?g\\|webp\\)' -exec cp {} out/assets \\;",
+  "outputDirectory": "out",
   "redirects": [
     {
       "source": "/index.html",
