@@ -1,6 +1,6 @@
 {
-  "buildCommand": "echo 'No build needed - static files ready'",
-  "outputDirectory": "./",
+  "buildCommand": "set -eu; test ! -e site-output; mkdir site-output; mkdir -p site-output/assets site-output/.well-known; cp index.html styles.css script.js robots.txt sitemap.xml site-output/; cp .well-known/mta-sts.txt site-output/.well-known/; for asset in assets/*; do [ -f \"$asset\" ] && [ ! -L \"$asset\" ] || continue; case \"$asset\" in *.avif|*.gif|*.ico|*.jpeg|*.jpg|*.png|*.webp) cp \"$asset\" site-output/assets/ ;; esac; done",
+  "outputDirectory": "site-output",
   "redirects": [
     {
       "source": "/index.html",
